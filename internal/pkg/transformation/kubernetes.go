@@ -282,6 +282,7 @@ func (p *PodMapper) Process(metrics collector.MetricsByCounter, deviceInfo devic
 					if pi.VGPU != "" {
 						metric.Attributes[vgpuAttribute] = pi.VGPU
 					}
+					maps.Copy(metric.Labels, pi.Labels)
 					newmetrics = append(newmetrics, metric)
 				}
 			}
